@@ -1,0 +1,9 @@
+{
+    "Format":  1,
+    "Packages":  [
+                     {
+                         "Package":  "{\"Name\":\"TRADE\",\"Vendor\":\"Smart Business Solutions\",\"Version\":\"0.1.0\",\"MinPlatform\":\"0.1.0\",\"File\":\"TRADE-0.1.0.zip\",\"Sha256\":\"D3ABC9E73EA40F2CC39A5163224DF79147BEFBD35FA0FF3317D5AACF8AB7BCF4\",\"Size\":8150,\"Notes\":{\"ru\":\"Первый выпуск конфигурации «Торговля»: справочники, закупки и продажи, склад, отчёты.\",\"en\":\"First release of the Trade configuration: catalogs, purchases and sales, stock, reports.\",\"lv\":\"Pirmais konfigurācijas «Tirdzniecība» laidiens: katalogi, iepirkumi un pārdošana, noliktava, atskaites.\"}}",
+                         "Signature":  "NaDyUiQiD1SG0o1uiR9vQHRlrcrRVruJL7GmmfFCEra4x2+acsqkL8kQNg44Ek91vm+SJ29esAC0v59hjfx7S4OPiADaQfvzz6JS8QrmHnFRa1tTnk2KjjFi8K5cZ+zX6J9uqpqHsL3wCE5UZxyhuh5HgJZxCHONLrYS9/eQQ/mkLe6KeAB3CNBcBgASSIBMZ7NQco2PAnJC6QmvVsE7GiyyEK1tJtREERHqQGDXe/Nr7Wb+gonN2bqRWyymGMJMFukj+OlGdKLtXmuPGZxUc4bO1ur7Tn69cFldTM0lIAnt528pvtQNOC2ai0lUfFGDRrbMBkRO9JVw4Vh+dhvDFw=="
+                     }
+                 ]
+}
