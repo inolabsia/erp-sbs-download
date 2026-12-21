@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ERP SBS — платформа учёта и торговли</title>
-<meta name="description" content="ERP SBS — платформа для учёта, склада и торговли. Десктоп, браузер и Android. Конфигурация TRADE.">
+<meta name="description" content="ERP SBS — платформа для учёта, склада и торговли. Десктоп, браузер и Android. Конфигурация ERP.">
 <link rel="icon" href="assets/logo.png">
 <style>
   :root{
@@ -109,7 +109,7 @@
       <div class="mock" aria-hidden="true">
         <div class="bar"><i></i><i></i><i></i></div>
         <div class="scr">
-          <div class="row"><span data-i="m1"></span><b class="g">TRADE</b></div>
+          <div class="row"><span data-i="m1"></span><b class="g">ERP</b></div>
           <div class="row"><span data-i="m2"></span><b>+120</b></div>
           <div class="row"><span data-i="m3"></span><b>−18</b></div>
           <div class="row"><span data-i="m4"></span><b class="g">102</b></div>
@@ -141,7 +141,7 @@
     <p class="sub" data-i="cfgP"></p>
     <div class="tradecard">
       <div>
-        <span class="tag">TRADE</span>
+        <span class="tag">ERP</span>
         <h3 style="font-size:22px;margin:0" data-i="tradeH"></h3>
         <p style="color:var(--muted);margin:8px 0 0" data-i="tradeP"></p>
         <ul>
@@ -244,15 +244,15 @@ const T = {
     f4h:'Конструктор и доработки', f4p:'Встроенный Дизайнер: метаданные, формы, модули, макеты, отчёты и запросы. Сопровождается программистами.',
     f5h:'Отчёты', f5p:'Система компоновки данных: группировки, итоги, отборы — как в привычных ERP.',
     f6h:'Защита и лицензии', f6p:'Лицензия привязана к железу ПК. Демо-режим — до 25 документов каждого вида.',
-    cfgH:'Готовые конфигурации', cfgP:'Сейчас доступна конфигурация TRADE. Дальше — склад, CRM и другие.',
-    tradeH:'TRADE — склад и продажи', tradeP:'Приходные и расходные накладные, учёт остатков, номенклатура и контрагенты, цены, штрихкоды и ценники, планировщик накладных.',
+    cfgH:'Готовые конфигурации', cfgP:'Сейчас доступна конфигурация ERP. Дальше — CRM и другие.',
+    tradeH:'ERP — торговля и склад, далее бухгалтерия', tradeP:'Приходные и расходные накладные, учёт остатков, номенклатура и контрагенты, цены, штрихкоды и ценники, планировщик накладных.',
     t1:'Приходная и расходная накладные', t2:'Регистр остатков «Запасы»', t3:'Номенклатура и контрагенты', t4:'Отчёт по остаткам (СКД)',
     t5:'Движения', t6:'Отчёты', t7:'База',
     soon:'Скоро',
     dlH:'Скачать и установить', dlP:'Установщик для Windows. Самодостаточный — ничего ставить дополнительно не нужно.',
     d1h:'Скачайте установщик', d1p:'Нажмите «Скачать» — загрузится последняя версия ErpSbs-Setup.exe.',
     d2h:'Установите', d2p:'Запустите установщик и следуйте шагам. Программа создаст ярлык ERP SBS.',
-    d3h:'Создайте базу', d3p:'В стартовом окне нажмите «＋», выберите конфигурацию TRADE — файловую или на SQL.',
+    d3h:'Создайте базу', d3p:'В стартовом окне нажмите «＋», выберите конфигурацию ERP — файловую или на SQL.',
     allVersions:'Все версии', winNote:'Windows 10/11, 64-бит. При первом запуске SmartScreen может предупредить о новом издателе — «Подробнее» → «Выполнить в любом случае».',
     licH:'Как получить лицензию', licP:'Лицензия привязывается к конкретному компьютеру. Hardware ID подставляется автоматически — бухгалтеру знать его не нужно.',
     l1h:'Нажмите «Получить лицензию»', l1p:'В стартовом окне программы — укажите организацию и e-mail, сохраните файл-запрос (.esreq).',
@@ -261,7 +261,7 @@ const T = {
     l4h:'Установите лицензию', l4p:'В программе — «Установить лицензию», выберите .eslic. Готово, ограничение снято.',
     demoNote:'Без лицензии программа работает в демо-режиме: до 25 документов каждого вида. Сроком демо не ограничен.',
     protNote:'Один пин — один компьютер. Файл лицензии подписан и работает только на том ПК, под который выдан; скопировать на другой нельзя.',
-    bandH:'Готовы попробовать?', bandP:'Скачайте, создайте базу TRADE и начните вести учёт сегодня.',
+    bandH:'Готовы попробовать?', bandP:'Скачайте, создайте базу ERP и начните вести учёт сегодня.',
     contact:'Написать нам', footNote:'ERP SBS — продукт Smart Business Solutions. Все права защищены.',
   },
   lv:{
@@ -276,15 +276,15 @@ const T = {
     f4h:'Konstruktors un pielāgojumi', f4p:'Iebūvēts Dizainers: metadati, formas, moduļi, veidnes, atskaites un vaicājumi. Uztur programmētāji.',
     f5h:'Atskaites', f5p:'Datu kompozīcijas sistēma: grupējumi, kopsummas, atlases — kā ierastajās ERP.',
     f6h:'Aizsardzība un licences', f6p:'Licence piesaistīta datora dzelžiem. Demo režīms — līdz 25 katra veida dokumentiem.',
-    cfgH:'Gatavas konfigurācijas', cfgP:'Šobrīd pieejama konfigurācija TRADE. Tālāk — noliktava, CRM un citas.',
-    tradeH:'TRADE — noliktava un pārdošana', tradeP:'Ienākšanas un izdevuma pavadzīmes, atlikumu uzskaite, nomenklatūra un darījumu partneri, cenas, svītrkodi un cenu zīmes, pavadzīmju plānotājs.',
+    cfgH:'Gatavas konfigurācijas', cfgP:'Šobrīd pieejama konfigurācija ERP. Tālāk — CRM un citas.',
+    tradeH:'ERP — tirdzniecība un noliktava, tālāk grāmatvedība', tradeP:'Ienākšanas un izdevuma pavadzīmes, atlikumu uzskaite, nomenklatūra un darījumu partneri, cenas, svītrkodi un cenu zīmes, pavadzīmju plānotājs.',
     t1:'Ienākšanas un izdevuma pavadzīmes', t2:'Atlikumu reģistrs «Krājumi»', t3:'Nomenklatūra un partneri', t4:'Atlikumu atskaite (DKS)',
     t5:'Kustības', t6:'Atskaites', t7:'Bāze',
     soon:'Drīzumā',
     dlH:'Lejupielādēt un uzstādīt', dlP:'Windows uzstādītājs. Pašpietiekams — papildus nekas nav jāuzstāda.',
     d1h:'Lejupielādējiet uzstādītāju', d1p:'Nospiediet «Lejupielādēt» — ielādēsies jaunākā ErpSbs-Setup.exe versija.',
     d2h:'Uzstādiet', d2p:'Palaidiet uzstādītāju un sekojiet soļiem. Programma izveidos ERP SBS saīsni.',
-    d3h:'Izveidojiet bāzi', d3p:'Sākuma logā nospiediet «＋», izvēlieties konfigurāciju TRADE — failu vai SQL.',
+    d3h:'Izveidojiet bāzi', d3p:'Sākuma logā nospiediet «＋», izvēlieties konfigurāciju ERP — failu vai SQL.',
     allVersions:'Visas versijas', winNote:'Windows 10/11, 64 biti. Pirmoreiz SmartScreen var brīdināt par jaunu izdevēju — «Vairāk informācijas» → «Tomēr palaist».',
     licH:'Kā iegūt licenci', licP:'Licence tiek piesaistīta konkrētam datoram. Hardware ID aizpildās automātiski — grāmatvedim tas nav jāzina.',
     l1h:'Nospiediet «Iegūt licenci»', l1p:'Programmas sākuma logā — norādiet organizāciju un e-pastu, saglabājiet pieprasījuma failu (.esreq).',
@@ -293,7 +293,7 @@ const T = {
     l4h:'Uzstādiet licenci', l4p:'Programmā — «Uzstādīt licenci», izvēlieties .eslic. Gatavs, ierobežojums noņemts.',
     demoNote:'Bez licences programma darbojas demo režīmā: līdz 25 katra veida dokumentiem. Demo laiks nav ierobežots.',
     protNote:'Viens pins — viens dators. Licences fails ir parakstīts un darbojas tikai tajā datorā, kuram izsniegts; to nevar nokopēt uz citu.',
-    bandH:'Gatavs izmēģināt?', bandP:'Lejupielādējiet, izveidojiet TRADE bāzi un sāciet uzskaiti jau šodien.',
+    bandH:'Gatavs izmēģināt?', bandP:'Lejupielādējiet, izveidojiet ERP bāzi un sāciet uzskaiti jau šodien.',
     contact:'Rakstiet mums', footNote:'ERP SBS — Smart Business Solutions produkts. Visas tiesības aizsargātas.',
   },
   en:{
@@ -308,15 +308,15 @@ const T = {
     f4h:'Builder & customization', f4p:'Built-in Designer: metadata, forms, modules, templates, reports and queries. Maintained by developers.',
     f5h:'Reports', f5p:'Data composition system: groupings, totals, filters — like the ERPs you know.',
     f6h:'Protection & licensing', f6p:'License bound to the PC hardware. Demo mode — up to 25 documents of each kind.',
-    cfgH:'Ready-made configurations', cfgP:'TRADE is available now. Warehouse, CRM and more are next.',
-    tradeH:'TRADE — warehouse & sales', tradeP:'Receipt and issue notes, stock balances, items and counterparties, prices, barcodes and price labels, a planner of the notes.',
+    cfgH:'Ready-made configurations', cfgP:'ERP is available now. CRM and more are next.',
+    tradeH:'ERP — trade and warehouse, accounting next', tradeP:'Receipt and issue notes, stock balances, items and counterparties, prices, barcodes and price labels, a planner of the notes.',
     t1:'Receipt and issue notes', t2:'“Stock” balance register', t3:'Items and counterparties', t4:'Stock balance report (DCS)',
     t5:'Movements', t6:'Reports', t7:'Database',
     soon:'Coming soon',
     dlH:'Download and install', dlP:'Windows installer. Self-contained — nothing else to install.',
     d1h:'Download the installer', d1p:'Click “Download” — the latest ErpSbs-Setup.exe will be fetched.',
     d2h:'Install', d2p:'Run the installer and follow the steps. It creates an ERP SBS shortcut.',
-    d3h:'Create a database', d3p:'In the launcher press “＋”, pick the TRADE configuration — file or SQL.',
+    d3h:'Create a database', d3p:'In the launcher press “＋”, pick the ERP configuration — file or SQL.',
     allVersions:'All versions', winNote:'Windows 10/11, 64-bit. On first run SmartScreen may warn about a new publisher — “More info” → “Run anyway”.',
     licH:'How to get a license', licP:'A license is bound to a specific computer. The Hardware ID is filled in automatically — the accountant doesn’t need to know it.',
     l1h:'Press “Get a license”', l1p:'In the launcher — enter your organization and e-mail, save the request file (.esreq).',
@@ -325,7 +325,7 @@ const T = {
     l4h:'Install the license', l4p:'In the program — “Install license”, pick the .eslic. Done, the limit is lifted.',
     demoNote:'Without a license the program runs in demo mode: up to 25 documents of each kind, with no time limit.',
     protNote:'One pin — one computer. The license file is signed and works only on the PC it was issued for; it cannot be copied to another.',
-    bandH:'Ready to try?', bandP:'Download, create a TRADE database and start keeping your books today.',
+    bandH:'Ready to try?', bandP:'Download, create a ERP database and start keeping your books today.',
     contact:'Contact us', footNote:'ERP SBS is a product of Smart Business Solutions. All rights reserved.',
   },
 };
