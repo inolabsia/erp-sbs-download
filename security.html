@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP SBS — безопасность</title>
+<link rel="icon" href="assets/logo.png">
+<style>
+  :root{--bg:#0e1a2b;--ink:#15233a;--muted:#5b6b82;--line:#e4e9f1;--accent:#2f6df6}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#f6f8fb}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+  header{background:var(--bg)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .topbar img{height:34px;display:block}
+  .lang button{background:transparent;border:1px solid rgba(255,255,255,.25);color:#cdd8e8;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer}
+  .lang button.on{background:#fff;color:var(--bg);font-weight:700}
+  main.wrap{padding-top:36px;padding-bottom:60px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 24px}
+  h2{font-size:21px;margin:32px 0 8px}
+  p,ul{margin:8px 0}
+  li{margin:6px 0}
+  code{background:#eef1f6;border-radius:4px;padding:1px 5px;font-size:14px;overflow-wrap:anywhere}
+  .draft{background:#fff3f0;border:1px solid #f0b7aa;border-radius:10px;padding:12px 16px;color:#8a2c17;margin-bottom:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap topbar"><a href="index.html"><img src="assets/logo.png" alt="Smart Business Solutions"></a><div class="lang" id="lang"></div></div></header>
+<main class="wrap" id="page"></main>
+<script>
+// ---- set before publishing: without them the page says that it is a draft ----
+const SECURITY_CONTACT = 'support@smartbs.lv';   // e-mail for reports of vulnerabilities
+const SUPPORT_END = '12/2032'; // the end of the support period: '12/2032'
+const COMPANY = 'SIA Smart Business Solutions, 40103327665, Brīvības iela 73 - 1, Rīga, LV-1010'; // registration number and postal address of the manufacturer
+// security notices, the newest first: { date:'2027-01-15', versions:'0.1.16 and older', fixed:'0.1.17', ru:'', lv:'', en:'' }
+const NOTICES = [];
+const RELEASES = 'https://github.com/inolabsia/erp-sbs-download/releases';
+
+const T = {
+  ru: { h1: 'Безопасность ERP SBS', none: 'не указано', fixed: 'исправлено в', s: [
+    ['Сообщить об уязвимости', ['Напишите на {contact}: версия программы, что может сделать злоумышленник, как повторить на тестовой базе и как с вами связаться. Не публикуйте описание, пока нет исправления.',
+      'Получение подтвердим за 3 рабочих дня, оценку сообщим за 10. Исправления бесплатны. К добросовестному исследованию на собственной установке претензий не предъявляем.']],
+    ['Поддержка', ['Исправления безопасности выходят новой версией платформы; поддерживается последняя версия. Поддержка — до {end}.']],
+    ['Обновления', ['Программа на Windows скачивает новую версию в фоне и ставит её при закрытии. Отключить или отложить: щёлкните номер версии в окне запуска.',
+      'Сервер сам не обновляется: он сообщает о новой версии при запуске и раз в сутки. Остановите сервер и запустите новый установщик.',
+      'Каждое обновление подписано: программа не поставит файл с неверной подписью.']],
+    ['Безопасная настройка', [[
+      'Заведите пользователей сразу: в базе без пользователей каждый — администратор. С других компьютеров такая база не открывается.',
+      'Давайте роли только нужные. Требования к паролям: «Администрирование → Настройки входа». В базах, созданных до версии 0.1.16, нажмите там «Рекомендуемые».',
+      'Для работы по сети запускайте сервер с HTTPS: <code>ErpSbs.Server.exe --urls "https://0.0.0.0:8443;http://0.0.0.0:8020"</code>. Поставьте сертификат компании (<code>--cert файл.pfx</code>) или сделайте доверенным файл <code>https\\server.cer</code>.',
+      'Не открывайте сервер в интернет напрямую: используйте VPN или обратный прокси с HTTPS.',
+      'Файловая база, пароль почты и строки подключения хранятся без шифрования. Закройте папку правами Windows и включите BitLocker. Для MS SQL лучше вход Windows.',
+      'Включите резервные копии и храните их на другом диске. Внешние обработки добавляйте только из надёжных источников.']]],
+    ['На что влияют изменения настроек', ['Отключённые обновления, простые пароли, адрес <code>http://</code> в сети и открытие базы без пользователей снижают защиту данных.']],
+    ['Удаление программы и данных', [[
+      'Удаление программы не удаляет базы.',
+      'Файловая база — удалите её папку. MS SQL и PostgreSQL — удалите базу на сервере.',
+      'Удалите резервные копии и папки <code>%APPDATA%\\ErpSbs</code> (список баз, сертификат) и <code>%LOCALAPPDATA%\\ErpSbs</code>.',
+      'Перед передачей диска другому человеку сотрите его полностью.']]],
+    ['Сторонние компоненты', ['Список (SBOM, CycloneDX): <code>ErpSbs-Setup.sbom.json</code> у <a href="{releases}">каждого выпуска</a> начиная с 0.1.16 и <code>sbom.cdx.json</code> в папке программы.']],
+    ['Сообщения о безопасности', '{notices}'],
+    ['Изготовитель', ['Smart Business Solutions, <a href="https://smartbs.lv">smartbs.lv</a>. {company}']] ], no: 'Пока сообщений нет.' },
+  lv: { h1: 'ERP SBS drošība', none: 'nav norādīts', fixed: 'novērsts versijā', s: [
+    ['Ziņot par ievainojamību', ['Rakstiet uz {contact}: programmas versija, ko var izdarīt uzbrucējs, kā to atkārtot testa bāzē un kā ar jums sazināties. Nepublicējiet aprakstu, kamēr nav labojuma.',
+      'Saņemšanu apstiprināsim 3 darba dienu laikā, vērtējumu paziņosim 10 dienu laikā. Labojumi ir bez maksas. Par godprātīgu izpēti savā instalācijā pretenzijas neceļam.']],
+    ['Atbalsts', ['Drošības labojumi iznāk kā jauna platformas versija; tiek atbalstīta jaunākā versija. Atbalsts — līdz {end}.']],
+    ['Atjauninājumi', ['Windows programma lejupielādē jauno versiju fonā un instalē to aizverot. Izslēgt vai atlikt: noklikšķiniet uz versijas numura sākuma logā.',
+      'Serveris pats neatjauninās: par jaunu versiju tas ziņo palaižot un reizi diennaktī. Apturiet serveri un palaidiet jauno instalētāju.',
+      'Katrs atjauninājums ir parakstīts: failu ar nepareizu parakstu programma neinstalēs.']],
+    ['Droša iestatīšana', [[
+      'Uzreiz izveidojiet lietotājus: bāzē bez lietotājiem katrs ir administrators. No citiem datoriem šāda bāze neatveras.',
+      'Piešķiriet tikai vajadzīgās lomas. Paroļu prasības: «Administrēšana → Pieteikšanās iestatījumi». Bāzēs, kas izveidotas pirms versijas 0.1.16, tur nospiediet «Ieteicamie».',
+      'Darbam tīklā palaidiet serveri ar HTTPS: <code>ErpSbs.Server.exe --urls "https://0.0.0.0:8443;http://0.0.0.0:8020"</code>. Uzstādiet uzņēmuma sertifikātu (<code>--cert fails.pfx</code>) vai padariet uzticamu failu <code>https\\server.cer</code>.',
+      'Neatveriet serveri internetam tieši: izmantojiet VPN vai reverso starpniekserveri ar HTTPS.',
+      'Failu bāze, pasta parole un savienojuma virknes tiek glabātas nešifrētas. Ierobežojiet piekļuvi mapei ar Windows tiesībām un ieslēdziet BitLocker. MS SQL ieteicama Windows pieteikšanās.',
+      'Ieslēdziet rezerves kopijas un glabājiet tās citā diskā. Ārējās apstrādes pievienojiet tikai no uzticamiem avotiem.']]],
+    ['Ko ietekmē iestatījumu maiņa', ['Izslēgti atjauninājumi, vienkāršas paroles, <code>http://</code> adrese tīklā un bāze bez lietotājiem samazina datu aizsardzību.']],
+    ['Programmas un datu dzēšana', [[
+      'Programmas noņemšana bāzes neizdzēš.',
+      'Failu bāze — izdzēsiet tās mapi. MS SQL un PostgreSQL — izdzēsiet datubāzi serverī.',
+      'Izdzēsiet rezerves kopijas un mapes <code>%APPDATA%\\ErpSbs</code> (bāzu saraksts, sertifikāts) un <code>%LOCALAPPDATA%\\ErpSbs</code>.',
+      'Pirms diska nodošanas citam pilnībā izdzēsiet tā saturu.']]],
+    ['Trešo pušu komponenti', ['Saraksts (SBOM, CycloneDX): <code>ErpSbs-Setup.sbom.json</code> pie <a href="{releases}">katra laidiena</a>, sākot ar 0.1.16, un <code>sbom.cdx.json</code> programmas mapē.']],
+    ['Drošības paziņojumi', '{notices}'],
+    ['Ražotājs', ['Smart Business Solutions, <a href="https://smartbs.lv">smartbs.lv</a>. {company}']] ], no: 'Pagaidām paziņojumu nav.' },
+  en: { h1: 'Security of ERP SBS', none: 'not set', fixed: 'fixed in', s: [
+    ['Report a vulnerability', ['Write to {contact}: the version of the program, what an attacker can do, how to repeat it in a test infobase and how to reach you. Please do not publish the description before there is a fix.',
+      'We confirm the report within 3 working days and send our assessment within 10. Fixes are free. We make no claims against good-faith research on your own installation.']],
+    ['Support', ['Security fixes are released as a new version of the platform; the latest version is supported. Support ends {end}.']],
+    ['Updates', ['The Windows program downloads a new version in the background and installs it when closed. To turn this off or postpone it, click the version number in the launcher.',
+      'The server does not update itself: it tells about a new version at the start and once a day. Stop the server and run the new installer.',
+      'Every update is signed: the program does not install a file with a wrong signature.']],
+    ['Secure setup', [[
+      'Create users at once: in an infobase without users everyone is an administrator. Such an infobase does not open from other computers.',
+      'Give only the roles that are needed. Password rules: “Administration → Login settings”. In infobases made before version 0.1.16 press “Recommended” there.',
+      'For work in a network start the server with HTTPS: <code>ErpSbs.Server.exe --urls "https://0.0.0.0:8443;http://0.0.0.0:8020"</code>. Use the certificate of your company (<code>--cert file.pfx</code>) or trust the file <code>https\\server.cer</code>.',
+      'Do not open the server to the internet directly: use a VPN or a reverse proxy with HTTPS.',
+      'A file infobase, the mail password and connection strings are stored without encryption. Restrict the folder with Windows rights and turn on BitLocker. For MS SQL prefer the Windows login.',
+      'Turn on backups and keep them on another disk. Add external processors only from sources you trust.']]],
+    ['How changed settings affect security', ['Updates turned off, simple passwords, an <code>http://</code> address in the network and an infobase without users lower the protection of your data.']],
+    ['Removing the program and the data', [[
+      'Uninstalling the program does not delete infobases.',
+      'File infobase: delete its folder. MS SQL and PostgreSQL: delete the database on the server.',
+      'Delete the backups and the folders <code>%APPDATA%\\ErpSbs</code> (list of infobases, certificate) and <code>%LOCALAPPDATA%\\ErpSbs</code>.',
+      'Wipe the disk completely before giving it to someone else.']]],
+    ['Third-party components', ['The list (SBOM, CycloneDX): <code>ErpSbs-Setup.sbom.json</code> of <a href="{releases}">every release</a> from 0.1.16 on and <code>sbom.cdx.json</code> in the program folder.']],
+    ['Security notices', '{notices}'],
+    ['Manufacturer', ['Smart Business Solutions, <a href="https://smartbs.lv">smartbs.lv</a>. {company}']] ], no: 'No notices so far.' },
+};
+const LANGS = { ru:'RU', lv:'LV', en:'EN' };
+const store = { get(k){ try{ return localStorage.getItem(k); }catch{ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch{} } };
+let lang = store.get('esbs_lang') || (navigator.language||'ru').slice(0,2);
+if (!T[lang]) lang = 'ru';
+
+function show(){
+  const d = T[lang];
+  document.documentElement.lang = lang;
+  document.title = d.h1;
+  const contact = SECURITY_CONTACT ? `<a href="mailto:${SECURITY_CONTACT}">${SECURITY_CONTACT}</a>` : `<b>[${d.none}]</b>`;
+  const fill = s => s.replace('{contact}', contact).replace('{end}', SUPPORT_END || `<b>[${d.none}]</b>`).replace('{releases}', RELEASES).replace('{company}', COMPANY || `<b>[${d.none}]</b>`);
+  const notices = NOTICES.length ? '<ul>' + NOTICES.map(n => `<li>${n.date} — ${n.versions}; ${d.fixed} ${n.fixed}. ${n[lang]}</li>`).join('') + '</ul>' : `<p>${d.no}</p>`;
+  document.getElementById('page').innerHTML =
+    (SECURITY_CONTACT && SUPPORT_END && COMPANY ? '' : '<div class="draft">DRAFT</div>') + `<h1>${d.h1}</h1>` +
+    d.s.map(([h, body]) => `<h2>${h}</h2>` + (body === '{notices}' ? notices : body.map(p => Array.isArray(p) ? '<ul>' + p.map(x => `<li>${fill(x)}</li>`).join('') + '</ul>' : `<p>${fill(p)}</p>`).join(''))).join('');
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+}
+Object.entries(LANGS).forEach(([k, v]) => {
+  const b = document.createElement('button'); b.textContent = v; b.dataset.l = k;
+  b.onclick = () => { lang = k; store.set('esbs_lang', k); show(); };
+  document.getElementById('lang').append(b, ' ');
+});
+show();
+</script>
+</body>
+</html>
