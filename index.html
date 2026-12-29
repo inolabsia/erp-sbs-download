@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ERP SBS — платформа учёта и торговли</title>
-<meta name="description" content="ERP SBS — платформа для учёта, склада и торговли. Десктоп, браузер и Android. Конфигурация ERP.">
+<meta name="description" content="ERP SBS — платформа учёта: заказы, склад, продажи, оплаты, себестоимость и отчёты. Программа для Windows, браузер и телефон.">
 <link rel="icon" href="assets/logo.png">
 <style>
   :root{
@@ -104,6 +104,7 @@
           <a class="btn primary" id="dl" href="#download">⬇ <span data-i="download"></span></a>
           <a class="btn ghost" href="#license" data-i="howLicense"></a>
         </div>
+        <small class="ver" hidden></small>
         <small data-i="freeNote"></small>
       </div>
       <div class="mock" aria-hidden="true">
@@ -141,25 +142,33 @@
     <p class="sub" data-i="cfgP"></p>
     <div class="tradecard">
       <div>
-        <span class="tag">ERP</span>
+        <span class="tag" id="erpver">ERP</span>
         <h3 style="font-size:22px;margin:0" data-i="tradeH"></h3>
         <p style="color:var(--muted);margin:8px 0 0" data-i="tradeP"></p>
         <ul>
-          <li data-i="t1"></li><li data-i="t2"></li><li data-i="t3"></li><li data-i="t4"></li>
+          <li data-i="t1"></li>
+          <li data-i="t2"></li>
+          <li data-i="t3"></li>
+          <li data-i="t4"></li>
+          <li data-i="t5"></li>
+          <li data-i="t6"></li>
+          <li data-i="t7"></li>
+          <li data-i="t8"></li>
         </ul>
       </div>
       <div class="mock">
         <div class="bar"><i></i><i></i><i></i></div>
         <div class="scr">
-          <div class="row"><b>Приходная / Расходная</b><span class="g">●</span></div>
-          <div class="row"><span data-i="t5"></span><b>Запасы</b></div>
-          <div class="row"><span data-i="t6"></span><b>СКД</b></div>
-          <div class="row"><span data-i="t7"></span><b>SQLite · SQL</b></div>
+          <div class="row"><b data-i="k1"></b><span class="g">●</span></div>
+          <div class="row"><b data-i="k2"></b><span class="g">●</span></div>
+          <div class="row"><b data-i="k3"></b><span class="g">●</span></div>
+          <div class="row"><b data-i="k4"></b><span class="g">●</span></div>
+          <div class="row"><span data-i="k5"></span><b>SQLite · PostgreSQL · MS SQL</b></div>
         </div>
       </div>
     </div>
     <div class="grid cols-3" style="margin-top:18px">
-      <div class="card soon"><h3 data-i="soon"></h3><p>WAREHOUSE · CRM · …</p></div>
+      <div class="card soon"><h3 data-i="soon"></h3><p>CRM · …</p></div>
     </div>
   </div>
 </section>
@@ -177,6 +186,7 @@
       <a class="btn primary" id="dl2" href="#">⬇ <span data-i="download"></span></a>
       <a class="btn" style="color:var(--accent)" id="allrel" href="#" data-i="allVersions"></a>
     </p>
+    <p class="ver" style="margin:-6px 0 16px;color:var(--muted)" hidden></p>
     <p class="note" data-i="winNote"></p>
   </div>
 </section>
@@ -234,7 +244,7 @@ const LICENSE_EMAIL = 'aleksej@smartbs.lv';    // where customers send their req
 const T = {
   ru:{
     h1:'Платформа учёта и торговли ERP SBS',
-    lead:'Склад, продажи и отчёты — на вашем ПК и в браузере. Устанавливается за минуты, работает на файловой базе или на SQL.',
+    lead:'Заказы, склад, продажи, оплаты и отчёты — на вашем ПК и в браузере. Устанавливается за минуты, работает на файловой базе или на SQL.',
     download:'Скачать', howLicense:'Как получить лицензию', freeNote:'Бесплатный демо-режим без ограничения по времени.',
     m1:'Конфигурация', m2:'Приход на склад', m3:'Расход', m4:'Остаток',
     secLink:'Безопасность', aboutH:'Что это', aboutP:'ERP SBS — платформа для автоматизации учёта: собственный движок, язык запросов и конструктор отчётов, свой Дизайнер для доработок. На её основе выпускаются готовые конфигурации.',
@@ -242,31 +252,39 @@ const T = {
     f2h:'Файл или SQL', f2p:'Файловая база SQLite для небольших внедрений, PostgreSQL или MS SQL для нагрузки.',
     f3h:'Три языка интерфейса', f3p:'Русский, латышский, английский — переключаются на лету, список расширяется.',
     f4h:'Конструктор и доработки', f4p:'Встроенный Дизайнер: метаданные, формы, модули, макеты, отчёты и запросы. Сопровождается программистами.',
-    f5h:'Отчёты', f5p:'Система компоновки данных: группировки, итоги, отборы — как в привычных ERP.',
-    f6h:'Защита и лицензии', f6p:'Лицензия привязана к железу ПК. Демо-режим — до 25 документов каждого вида.',
+    f5h:'Отчёты', f5p:'Группировки, иерархия, итоги, отборы и свои варианты отчётов. Сохранение в Excel с формулами, PDF, Word и другие форматы.',
+    f6h:'Защита и лицензии', f6p:'Лицензия нужна только серверу, на компьютеры пользователей её не ставят. Демо-режим — до 25 документов каждого вида.',
     cfgH:'Готовые конфигурации', cfgP:'Сейчас доступна конфигурация ERP. Дальше — CRM и другие.',
-    tradeH:'ERP — торговля и склад, далее бухгалтерия', tradeP:'Приходные и расходные накладные, учёт остатков, номенклатура и контрагенты, цены, штрихкоды и ценники, планировщик накладных.',
-    t1:'Приходная и расходная накладные', t2:'Регистр остатков «Запасы»', t3:'Номенклатура и контрагенты', t4:'Отчёт по остаткам (СКД)',
-    t5:'Движения', t6:'Отчёты', t7:'База',
+    tradeH:'ERP — торговля, склад и расчёты, далее бухгалтерия', tradeP:'Путь товара от заказа до оплаты в одной программе. Документы сами заполняют договор, цены, НДС и срок оплаты.',
+    t1:'Заказы покупателей и поставщикам, авансовые счета, накладные', t2:'Остатки, резервы по заказам, характеристики и партии со сроком годности', t3:'Себестоимость по средней или ФИФО, закрытие месяца', t4:'Оплаты, валюты, взаиморасчёты и долги по срокам',
+    t5:'Цены, штрихкоды и этикетки', t6:'Печатные формы на латышском и английском, с логотипом', t7:'Табель с загрузкой из Excel',
     soon:'Скоро',
     dlH:'Скачать и установить', dlP:'Установщик для Windows. Самодостаточный — ничего ставить дополнительно не нужно.',
     d1h:'Скачайте установщик', d1p:'Нажмите «Скачать» — загрузится последняя версия ErpSbs-Setup.exe.',
-    d2h:'Установите', d2p:'Запустите установщик и следуйте шагам. Программа создаст ярлык ERP SBS.',
-    d3h:'Создайте базу', d3p:'В стартовом окне нажмите «＋», выберите конфигурацию ERP — файловую или на SQL.',
+    d2h:'Установите', d2p:'Запустите установщик и следуйте шагам. Программа создаст ярлык ERP SBS, а новые версии поставит сама, когда вы её закроете.',
+    d3h:'Создайте базу', d3p:'В окне запуска нажмите «Добавить…» и выберите конфигурацию ERP — файловую базу или на SQL.',
     allVersions:'Все версии', winNote:'Windows 10/11, 64-бит. При первом запуске SmartScreen может предупредить о новом издателе — «Подробнее» → «Выполнить в любом случае».',
     licH:'Как получить лицензию', licP:'Лицензия привязывается к конкретному компьютеру. Hardware ID подставляется автоматически — бухгалтеру знать его не нужно.',
     l1h:'Нажмите «Получить лицензию»', l1p:'В стартовом окне программы — укажите организацию и e-mail, сохраните файл-запрос (.esreq).',
-    l2h:'Пришлите файл нам', l2p:`Отправьте .esreq на ${LICENSE_EMAIL}. В нём только Hardware ID и данные запроса, ничего личного.`,
+    l2h:'Пришлите файл нам', l2p:`Отправьте .esreq на ${LICENSE_EMAIL}. В нём данные компьютера (Hardware ID и имя), организация, e-mail и ваше примечание. Данных из базы в нём нет.`,
     l3h:'Мы выдаём пин и файл', l3p:'Регистрируем запрос, привязываем пин к вашему ПК и присылаем файл лицензии (.eslic).',
     l4h:'Установите лицензию', l4p:'В программе — «Установить лицензию», выберите .eslic. Готово, ограничение снято.',
     demoNote:'Без лицензии программа работает в демо-режиме: до 25 документов каждого вида. Сроком демо не ограничен.',
     protNote:'Один пин — один компьютер. Файл лицензии подписан и работает только на том ПК, под который выдан; скопировать на другой нельзя.',
     bandH:'Готовы попробовать?', bandP:'Скачайте, создайте базу ERP и начните вести учёт сегодня.',
     contact:'Написать нам', footNote:'ERP SBS — продукт Smart Business Solutions. Все права защищены.',
+    from:'от',
+    k1:'Заказ покупателя',
+    k2:'Расходная накладная',
+    k3:'Остатки и обороты товаров',
+    k4:'Расчеты с покупателями',
+    k5:'База',
+    t8:'Обмен данными с 1С',
+    version:'Версия',
   },
   lv:{
     h1:'Uzskaites un tirdzniecības platforma ERP SBS',
-    lead:'Noliktava, pārdošana un atskaites — jūsu datorā un pārlūkā. Uzstādās dažās minūtēs, darbojas uz failu bāzes vai SQL.',
+    lead:'Pasūtījumi, noliktava, pārdošana, maksājumi un atskaites — jūsu datorā un pārlūkā. Uzstādās dažās minūtēs, darbojas uz failu bāzes vai SQL.',
     download:'Lejupielādēt', howLicense:'Kā iegūt licenci', freeNote:'Bezmaksas demo režīms bez laika ierobežojuma.',
     m1:'Konfigurācija', m2:'Ienākšana noliktavā', m3:'Izdevums', m4:'Atlikums',
     secLink:'Drošība', aboutH:'Kas tas ir', aboutP:'ERP SBS ir uzskaites automatizācijas platforma: savs dzinis, vaicājumu valoda un atskaišu konstruktors, savs Dizainers pielāgojumiem. Uz tās bāzes tiek veidotas gatavas konfigurācijas.',
@@ -274,31 +292,39 @@ const T = {
     f2h:'Fails vai SQL', f2p:'SQLite failu bāze maziem risinājumiem, PostgreSQL vai MS SQL slodzei.',
     f3h:'Trīs saskarnes valodas', f3p:'Krievu, latviešu, angļu — pārslēdzas uzreiz, saraksts paplašināms.',
     f4h:'Konstruktors un pielāgojumi', f4p:'Iebūvēts Dizainers: metadati, formas, moduļi, veidnes, atskaites un vaicājumi. Uztur programmētāji.',
-    f5h:'Atskaites', f5p:'Datu kompozīcijas sistēma: grupējumi, kopsummas, atlases — kā ierastajās ERP.',
-    f6h:'Aizsardzība un licences', f6p:'Licence piesaistīta datora dzelžiem. Demo režīms — līdz 25 katra veida dokumentiem.',
+    f5h:'Atskaites', f5p:'Grupējumi, hierarhija, kopsummas, atlases un savi atskaišu varianti. Saglabāšana Excel ar formulām, PDF, Word un citos formātos.',
+    f6h:'Aizsardzība un licences', f6p:'Licence vajadzīga tikai serverim, lietotāju datoros tā nav jāuzstāda. Demo režīms — līdz 25 katra veida dokumentiem.',
     cfgH:'Gatavas konfigurācijas', cfgP:'Šobrīd pieejama konfigurācija ERP. Tālāk — CRM un citas.',
-    tradeH:'ERP — tirdzniecība un noliktava, tālāk grāmatvedība', tradeP:'Ienākšanas un izdevuma pavadzīmes, atlikumu uzskaite, nomenklatūra un darījumu partneri, cenas, svītrkodi un cenu zīmes, pavadzīmju plānotājs.',
-    t1:'Ienākšanas un izdevuma pavadzīmes', t2:'Atlikumu reģistrs «Krājumi»', t3:'Nomenklatūra un partneri', t4:'Atlikumu atskaite (DKS)',
-    t5:'Kustības', t6:'Atskaites', t7:'Bāze',
+    tradeH:'ERP — tirdzniecība, noliktava un norēķini, tālāk grāmatvedība', tradeP:'Preces ceļš no pasūtījuma līdz apmaksai vienā programmā. Dokumenti paši aizpilda līgumu, cenas, PVN un apmaksas termiņu.',
+    t1:'Pircēju pasūtījumi un pasūtījumi piegādātājiem, rēķini apmaksai, pavadzīmes', t2:'Atlikumi, rezerves pasūtījumiem, raksturojumi un partijas ar derīguma termiņu', t3:'Pašizmaksa pēc vidējās vai FIFO, mēneša slēgšana', t4:'Maksājumi, valūtas, savstarpējie norēķini un parādi pa termiņiem',
+    t5:'Cenas, svītrkodi un etiķetes', t6:'Drukas formas latviešu un angļu valodā, ar logotipu', t7:'Darba laika tabula ar ielādi no Excel',
     soon:'Drīzumā',
     dlH:'Lejupielādēt un uzstādīt', dlP:'Windows uzstādītājs. Pašpietiekams — papildus nekas nav jāuzstāda.',
     d1h:'Lejupielādējiet uzstādītāju', d1p:'Nospiediet «Lejupielādēt» — ielādēsies jaunākā ErpSbs-Setup.exe versija.',
-    d2h:'Uzstādiet', d2p:'Palaidiet uzstādītāju un sekojiet soļiem. Programma izveidos ERP SBS saīsni.',
-    d3h:'Izveidojiet bāzi', d3p:'Sākuma logā nospiediet «＋», izvēlieties konfigurāciju ERP — failu vai SQL.',
+    d2h:'Uzstādiet', d2p:'Palaidiet uzstādītāju un sekojiet soļiem. Programma izveidos ERP SBS saīsni, bet jaunās versijas uzstādīs pati, kad to aizvērsiet.',
+    d3h:'Izveidojiet bāzi', d3p:'Palaišanas logā nospiediet «Pievienot…» un izvēlieties konfigurāciju ERP — failu bāzi vai SQL.',
     allVersions:'Visas versijas', winNote:'Windows 10/11, 64 biti. Pirmoreiz SmartScreen var brīdināt par jaunu izdevēju — «Vairāk informācijas» → «Tomēr palaist».',
     licH:'Kā iegūt licenci', licP:'Licence tiek piesaistīta konkrētam datoram. Hardware ID aizpildās automātiski — grāmatvedim tas nav jāzina.',
     l1h:'Nospiediet «Iegūt licenci»', l1p:'Programmas sākuma logā — norādiet organizāciju un e-pastu, saglabājiet pieprasījuma failu (.esreq).',
-    l2h:'Atsūtiet failu mums', l2p:`Nosūtiet .esreq uz ${LICENSE_EMAIL}. Tajā ir tikai Hardware ID un pieprasījuma dati, nekā personīga.`,
+    l2h:'Atsūtiet failu mums', l2p:`Nosūtiet .esreq uz ${LICENSE_EMAIL}. Tajā ir datora dati (Hardware ID un nosaukums), organizācija, e-pasts un jūsu piezīme. Datu no bāzes tajā nav.`,
     l3h:'Mēs izsniedzam pinu un failu', l3p:'Reģistrējam pieprasījumu, piesaistām pinu jūsu datoram un nosūtām licences failu (.eslic).',
     l4h:'Uzstādiet licenci', l4p:'Programmā — «Uzstādīt licenci», izvēlieties .eslic. Gatavs, ierobežojums noņemts.',
     demoNote:'Bez licences programma darbojas demo režīmā: līdz 25 katra veida dokumentiem. Demo laiks nav ierobežots.',
     protNote:'Viens pins — viens dators. Licences fails ir parakstīts un darbojas tikai tajā datorā, kuram izsniegts; to nevar nokopēt uz citu.',
     bandH:'Gatavs izmēģināt?', bandP:'Lejupielādējiet, izveidojiet ERP bāzi un sāciet uzskaiti jau šodien.',
     contact:'Rakstiet mums', footNote:'ERP SBS — Smart Business Solutions produkts. Visas tiesības aizsargātas.',
+    from:'no',
+    k1:'Pircēja pasūtījums',
+    k2:'Izejošā pavadzīme',
+    k3:'Krājumu atlikumi un apgrozījums',
+    k4:'Norēķini ar pircējiem',
+    k5:'Bāze',
+    t8:'Datu apmaiņa ar 1C',
+    version:'Versija',
   },
   en:{
     h1:'ERP SBS — accounting & trade platform',
-    lead:'Warehouse, sales and reports — on your PC and in the browser. Installs in minutes, runs on a file database or SQL.',
+    lead:'Orders, warehouse, sales, payments and reports — on your PC and in the browser. Installs in minutes, runs on a file database or SQL.',
     download:'Download', howLicense:'How to get a license', freeNote:'Free demo mode with no time limit.',
     m1:'Configuration', m2:'Stock receipt', m3:'Issue', m4:'Balance',
     secLink:'Security', aboutH:'What it is', aboutP:'ERP SBS is a platform for business accounting: its own engine, query language and report builder, and a built-in Designer for customization. Ready-made configurations are built on top of it.',
@@ -306,27 +332,35 @@ const T = {
     f2h:'File or SQL', f2p:'SQLite file database for small deployments, PostgreSQL or MS SQL for load.',
     f3h:'Three interface languages', f3p:'Russian, Latvian, English — switch on the fly, the list is extensible.',
     f4h:'Builder & customization', f4p:'Built-in Designer: metadata, forms, modules, templates, reports and queries. Maintained by developers.',
-    f5h:'Reports', f5p:'Data composition system: groupings, totals, filters — like the ERPs you know.',
-    f6h:'Protection & licensing', f6p:'License bound to the PC hardware. Demo mode — up to 25 documents of each kind.',
+    f5h:'Reports', f5p:'Groupings, hierarchy, totals, filters and your own report variants. Saved to Excel with formulas, PDF, Word and other formats.',
+    f6h:'Protection & licensing', f6p:'Only the server needs a license, the computers of users do not. Demo mode — up to 25 documents of each kind.',
     cfgH:'Ready-made configurations', cfgP:'ERP is available now. CRM and more are next.',
-    tradeH:'ERP — trade and warehouse, accounting next', tradeP:'Receipt and issue notes, stock balances, items and counterparties, prices, barcodes and price labels, a planner of the notes.',
-    t1:'Receipt and issue notes', t2:'“Stock” balance register', t3:'Items and counterparties', t4:'Stock balance report (DCS)',
-    t5:'Movements', t6:'Reports', t7:'Database',
+    tradeH:'ERP — trade, warehouse and settlements, accounting next', tradeP:'The way of goods from an order to the payment in one program. Documents fill in the contract, prices, VAT and the payment date themselves.',
+    t1:'Customer and supplier orders, invoices for payment, goods notes', t2:'Balances, reserves for orders, variants and batches with expiry dates', t3:'Average or FIFO cost, month closing', t4:'Payments, currencies, settlements and debts by due date',
+    t5:'Prices, barcodes and labels', t6:'Print forms in Latvian and English, with your logo', t7:'Time sheet with loading from Excel',
     soon:'Coming soon',
     dlH:'Download and install', dlP:'Windows installer. Self-contained — nothing else to install.',
     d1h:'Download the installer', d1p:'Click “Download” — the latest ErpSbs-Setup.exe will be fetched.',
-    d2h:'Install', d2p:'Run the installer and follow the steps. It creates an ERP SBS shortcut.',
-    d3h:'Create a database', d3p:'In the launcher press “＋”, pick the ERP configuration — file or SQL.',
+    d2h:'Install', d2p:'Run the installer and follow the steps. It creates an ERP SBS shortcut; new versions are installed automatically when you close the program.',
+    d3h:'Create a database', d3p:'In the launcher press “Add…” and pick the ERP configuration — a file database or SQL.',
     allVersions:'All versions', winNote:'Windows 10/11, 64-bit. On first run SmartScreen may warn about a new publisher — “More info” → “Run anyway”.',
     licH:'How to get a license', licP:'A license is bound to a specific computer. The Hardware ID is filled in automatically — the accountant doesn’t need to know it.',
     l1h:'Press “Get a license”', l1p:'In the launcher — enter your organization and e-mail, save the request file (.esreq).',
-    l2h:'Send the file to us', l2p:`Email the .esreq to ${LICENSE_EMAIL}. It contains only the Hardware ID and request details, nothing personal.`,
+    l2h:'Send the file to us', l2p:`Email the .esreq to ${LICENSE_EMAIL}. It holds the data of the computer (Hardware ID and name), the organization, e-mail and your note. It has no data from your database.`,
     l3h:'We issue a pin and a file', l3p:'We record the request, bind the pin to your PC and send back a license file (.eslic).',
     l4h:'Install the license', l4p:'In the program — “Install license”, pick the .eslic. Done, the limit is lifted.',
     demoNote:'Without a license the program runs in demo mode: up to 25 documents of each kind, with no time limit.',
     protNote:'One pin — one computer. The license file is signed and works only on the PC it was issued for; it cannot be copied to another.',
-    bandH:'Ready to try?', bandP:'Download, create a ERP database and start keeping your books today.',
+    bandH:'Ready to try?', bandP:'Download, create an ERP database and start keeping your books today.',
     contact:'Contact us', footNote:'ERP SBS is a product of Smart Business Solutions. All rights reserved.',
+    from:'released',
+    k1:'Customer order',
+    k2:'Goods sale',
+    k3:'Stock balance and turnovers',
+    k4:'Settlements with customers',
+    k5:'Database',
+    t8:'Data exchange with 1C',
+    version:'Version',
   },
 };
 
@@ -345,7 +379,31 @@ function apply(){
   document.getElementById('allrel').href = RELEASES;
   document.getElementById('mailto').href = 'mailto:' + LICENSE_EMAIL + '?subject=ERP%20SBS%20license';
   document.getElementById('yr').textContent = new Date().getFullYear();
+  showVersion();
 }
+
+// the latest release and the published version of ERP; without an answer the page simply does not name them
+let release = null, erpVersion = null;
+function showVersion(){
+  document.querySelectorAll('.ver').forEach(el => {
+    el.hidden = !release;
+    if (release) el.textContent = `${T[lang].version} ${release.version} ${T[lang].from} ${release.date}`;
+  });
+  if (erpVersion) document.getElementById('erpver').textContent = 'ERP ' + erpVersion;
+}
+const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r => r.ok ? r.json() : null).then(r => {
+  if (!r || !/^v[\d.]+$/.test(r.tag_name)) return;
+  release = { version: r.tag_name.slice(1), date: r.published_at.slice(0, 10).split('-').reverse().join('.') };
+  showVersion();
+}).catch(() => {});
+fetch('configs/configs.json').then(r => r.ok ? r.json() : null).then(list => {
+  for (const c of [].concat(list?.Configs || list?.Packages || list || [])) {
+    const p = typeof c.Package === 'string' ? JSON.parse(c.Package) : c;
+    if (p.Name === 'ERP' && /^[\d.]+$/.test(p.Version) && (!erpVersion || newer(p.Version, erpVersion))) erpVersion = p.Version;
+  }
+  showVersion();
+}).catch(() => {});
 
 const lb = document.getElementById('lang');
 Object.entries(LANGS).forEach(([k,v]) => {
