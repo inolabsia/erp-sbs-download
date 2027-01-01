@@ -51,7 +51,7 @@ const T = {
       'Давайте роли только нужные. Требования к паролям: «Администрирование → Настройки входа». В базах, созданных до версии 0.1.16, нажмите там «Рекомендуемые».',
       'Для работы по сети запускайте сервер с HTTPS: <code>ErpSbs.Server.exe --urls "https://0.0.0.0:8443;http://0.0.0.0:8020"</code>. Поставьте сертификат компании (<code>--cert файл.pfx</code>) или сделайте доверенным файл <code>https\\server.cer</code>.',
       'Не открывайте сервер в интернет напрямую: используйте VPN или обратный прокси с HTTPS.',
-      'Файловая база, пароль почты и строки подключения хранятся без шифрования. Закройте папку правами Windows и включите BitLocker. Для MS SQL лучше вход Windows.',
+      'Файловая база хранится без шифрования (пароли почты и сервера базы данных с версии 0.1.40 зашифрованы). Закройте папку правами Windows и включите BitLocker. Для MS SQL лучше вход Windows.',
       'Включите резервные копии и храните их на другом диске. Внешние обработки добавляйте только из надёжных источников.']]],
     ['На что влияют изменения настроек', ['Отключённые обновления, простые пароли, адрес <code>http://</code> в сети и открытие базы без пользователей снижают защиту данных.']],
     ['Удаление программы и данных', [[
@@ -74,7 +74,7 @@ const T = {
       'Piešķiriet tikai vajadzīgās lomas. Paroļu prasības: «Administrēšana → Pieteikšanās iestatījumi». Bāzēs, kas izveidotas pirms versijas 0.1.16, tur nospiediet «Ieteicamie».',
       'Darbam tīklā palaidiet serveri ar HTTPS: <code>ErpSbs.Server.exe --urls "https://0.0.0.0:8443;http://0.0.0.0:8020"</code>. Uzstādiet uzņēmuma sertifikātu (<code>--cert fails.pfx</code>) vai padariet uzticamu failu <code>https\\server.cer</code>.',
       'Neatveriet serveri internetam tieši: izmantojiet VPN vai reverso starpniekserveri ar HTTPS.',
-      'Failu bāze, pasta parole un savienojuma virknes tiek glabātas nešifrētas. Ierobežojiet piekļuvi mapei ar Windows tiesībām un ieslēdziet BitLocker. MS SQL ieteicama Windows pieteikšanās.',
+      'Failu bāze tiek glabāta nešifrēta (pasta un datubāzes servera paroles kopš versijas 0.1.40 ir šifrētas). Ierobežojiet piekļuvi mapei ar Windows tiesībām un ieslēdziet BitLocker. MS SQL ieteicama Windows pieteikšanās.',
       'Ieslēdziet rezerves kopijas un glabājiet tās citā diskā. Ārējās apstrādes pievienojiet tikai no uzticamiem avotiem.']]],
     ['Ko ietekmē iestatījumu maiņa', ['Izslēgti atjauninājumi, vienkāršas paroles, <code>http://</code> adrese tīklā un bāze bez lietotājiem samazina datu aizsardzību.']],
     ['Programmas un datu dzēšana', [[
@@ -97,7 +97,7 @@ const T = {
       'Give only the roles that are needed. Password rules: “Administration → Login settings”. In infobases made before version 0.1.16 press “Recommended” there.',
       'For work in a network start the server with HTTPS: <code>ErpSbs.Server.exe --urls "https://0.0.0.0:8443;http://0.0.0.0:8020"</code>. Use the certificate of your company (<code>--cert file.pfx</code>) or trust the file <code>https\\server.cer</code>.',
       'Do not open the server to the internet directly: use a VPN or a reverse proxy with HTTPS.',
-      'A file infobase, the mail password and connection strings are stored without encryption. Restrict the folder with Windows rights and turn on BitLocker. For MS SQL prefer the Windows login.',
+      'A file infobase is stored without encryption (the passwords of the mail and of the database server are encrypted since version 0.1.40). Restrict the folder with Windows rights and turn on BitLocker. For MS SQL prefer the Windows login.',
       'Turn on backups and keep them on another disk. Add external processors only from sources you trust.']]],
     ['How changed settings affect security', ['Updates turned off, simple passwords, an <code>http://</code> address in the network and an infobase without users lower the protection of your data.']],
     ['Removing the program and the data', [[
