@@ -184,7 +184,7 @@
     </div>
     <p style="margin-top:22px">
       <a class="btn primary" id="dl2" href="#">⬇ <span data-i="download"></span></a>
-      <a class="btn" style="color:var(--accent)" id="allrel" href="#" data-i="allVersions"></a>
+
     </p>
     <p class="ver" style="margin:-6px 0 16px;color:var(--muted)" hidden></p>
     <p class="note" data-i="winNote"></p>
@@ -238,7 +238,7 @@
 const REPO = 'inolabsia/erp-sbs-download';
 const ASSET = 'ErpSbs-Setup.exe';              // stable installer asset name in the latest release
 const DOWNLOAD = `https://github.com/${REPO}/releases/latest/download/${ASSET}`;
-const RELEASES = `https://github.com/${REPO}/releases`;
+
 const LICENSE_EMAIL = 'aleksej@smartbs.lv';    // where customers send their request file (.esreq) — change to a shared mailbox later
 
 const T = {
@@ -253,7 +253,7 @@ const T = {
     f3h:'Три языка интерфейса', f3p:'Русский, латышский, английский — переключаются на лету, список расширяется.',
     f4h:'Конструктор и доработки', f4p:'Встроенный Дизайнер: метаданные, формы, модули, макеты, отчёты и запросы. Сопровождается программистами.',
     f5h:'Отчёты', f5p:'Группировки, иерархия, итоги, отборы и свои варианты отчётов. Сохранение в Excel с формулами, PDF, Word и другие форматы.',
-    f6h:'Защита и лицензии', f6p:'Лицензия нужна только серверу, на компьютеры пользователей её не ставят. Демо-режим — до 25 документов каждого вида.',
+    f6h:'Защита и лицензии', f6p:'Лицензия нужна только серверу, на компьютеры пользователей её не ставят. Демо-режим — одно окно и до 25 документов каждого вида.',
     cfgH:'Готовые конфигурации', cfgP:'Сейчас доступна конфигурация ERP. Дальше — CRM и другие.',
     tradeH:'ERP — торговля, склад и расчёты, далее бухгалтерия', tradeP:'Путь товара от заказа до оплаты в одной программе. Документы сами заполняют договор, цены, НДС и срок оплаты.',
     t1:'Заказы покупателей и поставщикам, авансовые счета, накладные', t2:'Остатки, резервы по заказам, характеристики и партии со сроком годности', t3:'Себестоимость по средней или ФИФО, закрытие месяца', t4:'Оплаты, валюты, взаиморасчёты и долги по срокам',
@@ -263,13 +263,13 @@ const T = {
     d1h:'Скачайте установщик', d1p:'Нажмите «Скачать» — загрузится последняя версия ErpSbs-Setup.exe.',
     d2h:'Установите', d2p:'Запустите установщик и следуйте шагам. Программа создаст ярлык ERP SBS, а новые версии поставит сама, когда вы её закроете.',
     d3h:'Создайте базу', d3p:'В окне запуска нажмите «Добавить…» и выберите конфигурацию ERP — файловую базу или на SQL.',
-    allVersions:'Все версии', winNote:'Windows 10/11, 64-бит. При первом запуске SmartScreen может предупредить о новом издателе — «Подробнее» → «Выполнить в любом случае».',
+    winNote:'Windows 10/11, 64-бит. При первом запуске SmartScreen может предупредить о новом издателе — «Подробнее» → «Выполнить в любом случае».',
     licH:'Как получить лицензию', licP:'Лицензия привязывается к конкретному компьютеру. Hardware ID подставляется автоматически — бухгалтеру знать его не нужно.',
     l1h:'Нажмите «Получить лицензию»', l1p:'В стартовом окне программы — укажите организацию и e-mail, сохраните файл-запрос (.esreq).',
     l2h:'Пришлите файл нам', l2p:`Отправьте .esreq на ${LICENSE_EMAIL}. В нём данные компьютера (Hardware ID и имя), организация, e-mail и ваше примечание. Данных из базы в нём нет.`,
     l3h:'Мы выдаём пин и файл', l3p:'Регистрируем запрос, привязываем пин к вашему ПК и присылаем файл лицензии (.eslic).',
     l4h:'Установите лицензию', l4p:'В программе — «Установить лицензию», выберите .eslic. Готово, ограничение снято.',
-    demoNote:'Без лицензии программа работает в демо-режиме: до 25 документов каждого вида. Сроком демо не ограничен.',
+    demoNote:'Без лицензии программа работает в демо-режиме: одно окно и до 25 документов каждого вида. Сроком демо не ограничен.',
     protNote:'Один пин — один компьютер. Файл лицензии подписан и работает только на том ПК, под который выдан; скопировать на другой нельзя.',
     bandH:'Готовы попробовать?', bandP:'Скачайте, создайте базу ERP и начните вести учёт сегодня.',
     contact:'Написать нам', footNote:'ERP SBS — продукт Smart Business Solutions. Все права защищены.',
@@ -293,7 +293,7 @@ const T = {
     f3h:'Trīs saskarnes valodas', f3p:'Krievu, latviešu, angļu — pārslēdzas uzreiz, saraksts paplašināms.',
     f4h:'Konstruktors un pielāgojumi', f4p:'Iebūvēts Dizainers: metadati, formas, moduļi, veidnes, atskaites un vaicājumi. Uztur programmētāji.',
     f5h:'Atskaites', f5p:'Grupējumi, hierarhija, kopsummas, atlases un savi atskaišu varianti. Saglabāšana Excel ar formulām, PDF, Word un citos formātos.',
-    f6h:'Aizsardzība un licences', f6p:'Licence vajadzīga tikai serverim, lietotāju datoros tā nav jāuzstāda. Demo režīms — līdz 25 katra veida dokumentiem.',
+    f6h:'Aizsardzība un licences', f6p:'Licence vajadzīga tikai serverim, lietotāju datoros tā nav jāuzstāda. Demo režīms — viens logs un līdz 25 katra veida dokumentiem.',
     cfgH:'Gatavas konfigurācijas', cfgP:'Šobrīd pieejama konfigurācija ERP. Tālāk — CRM un citas.',
     tradeH:'ERP — tirdzniecība, noliktava un norēķini, tālāk grāmatvedība', tradeP:'Preces ceļš no pasūtījuma līdz apmaksai vienā programmā. Dokumenti paši aizpilda līgumu, cenas, PVN un apmaksas termiņu.',
     t1:'Pircēju pasūtījumi un pasūtījumi piegādātājiem, rēķini apmaksai, pavadzīmes', t2:'Atlikumi, rezerves pasūtījumiem, raksturojumi un partijas ar derīguma termiņu', t3:'Pašizmaksa pēc vidējās vai FIFO, mēneša slēgšana', t4:'Maksājumi, valūtas, savstarpējie norēķini un parādi pa termiņiem',
@@ -303,13 +303,13 @@ const T = {
     d1h:'Lejupielādējiet uzstādītāju', d1p:'Nospiediet «Lejupielādēt» — ielādēsies jaunākā ErpSbs-Setup.exe versija.',
     d2h:'Uzstādiet', d2p:'Palaidiet uzstādītāju un sekojiet soļiem. Programma izveidos ERP SBS saīsni, bet jaunās versijas uzstādīs pati, kad to aizvērsiet.',
     d3h:'Izveidojiet bāzi', d3p:'Palaišanas logā nospiediet «Pievienot…» un izvēlieties konfigurāciju ERP — failu bāzi vai SQL.',
-    allVersions:'Visas versijas', winNote:'Windows 10/11, 64 biti. Pirmoreiz SmartScreen var brīdināt par jaunu izdevēju — «Vairāk informācijas» → «Tomēr palaist».',
+    winNote:'Windows 10/11, 64 biti. Pirmoreiz SmartScreen var brīdināt par jaunu izdevēju — «Vairāk informācijas» → «Tomēr palaist».',
     licH:'Kā iegūt licenci', licP:'Licence tiek piesaistīta konkrētam datoram. Hardware ID aizpildās automātiski — grāmatvedim tas nav jāzina.',
     l1h:'Nospiediet «Iegūt licenci»', l1p:'Programmas sākuma logā — norādiet organizāciju un e-pastu, saglabājiet pieprasījuma failu (.esreq).',
     l2h:'Atsūtiet failu mums', l2p:`Nosūtiet .esreq uz ${LICENSE_EMAIL}. Tajā ir datora dati (Hardware ID un nosaukums), organizācija, e-pasts un jūsu piezīme. Datu no bāzes tajā nav.`,
     l3h:'Mēs izsniedzam pinu un failu', l3p:'Reģistrējam pieprasījumu, piesaistām pinu jūsu datoram un nosūtām licences failu (.eslic).',
     l4h:'Uzstādiet licenci', l4p:'Programmā — «Uzstādīt licenci», izvēlieties .eslic. Gatavs, ierobežojums noņemts.',
-    demoNote:'Bez licences programma darbojas demo režīmā: līdz 25 katra veida dokumentiem. Demo laiks nav ierobežots.',
+    demoNote:'Bez licences programma darbojas demo režīmā: viens logs un līdz 25 katra veida dokumentiem. Demo laiks nav ierobežots.',
     protNote:'Viens pins — viens dators. Licences fails ir parakstīts un darbojas tikai tajā datorā, kuram izsniegts; to nevar nokopēt uz citu.',
     bandH:'Gatavs izmēģināt?', bandP:'Lejupielādējiet, izveidojiet ERP bāzi un sāciet uzskaiti jau šodien.',
     contact:'Rakstiet mums', footNote:'ERP SBS — Smart Business Solutions produkts. Visas tiesības aizsargātas.',
@@ -333,7 +333,7 @@ const T = {
     f3h:'Three interface languages', f3p:'Russian, Latvian, English — switch on the fly, the list is extensible.',
     f4h:'Builder & customization', f4p:'Built-in Designer: metadata, forms, modules, templates, reports and queries. Maintained by developers.',
     f5h:'Reports', f5p:'Groupings, hierarchy, totals, filters and your own report variants. Saved to Excel with formulas, PDF, Word and other formats.',
-    f6h:'Protection & licensing', f6p:'Only the server needs a license, the computers of users do not. Demo mode — up to 25 documents of each kind.',
+    f6h:'Protection & licensing', f6p:'Only the server needs a license, the computers of users do not. Demo mode — one window and up to 25 documents of each kind.',
     cfgH:'Ready-made configurations', cfgP:'ERP is available now. CRM and more are next.',
     tradeH:'ERP — trade, warehouse and settlements, accounting next', tradeP:'The way of goods from an order to the payment in one program. Documents fill in the contract, prices, VAT and the payment date themselves.',
     t1:'Customer and supplier orders, invoices for payment, goods notes', t2:'Balances, reserves for orders, variants and batches with expiry dates', t3:'Average or FIFO cost, month closing', t4:'Payments, currencies, settlements and debts by due date',
@@ -343,13 +343,13 @@ const T = {
     d1h:'Download the installer', d1p:'Click “Download” — the latest ErpSbs-Setup.exe will be fetched.',
     d2h:'Install', d2p:'Run the installer and follow the steps. It creates an ERP SBS shortcut; new versions are installed automatically when you close the program.',
     d3h:'Create a database', d3p:'In the launcher press “Add…” and pick the ERP configuration — a file database or SQL.',
-    allVersions:'All versions', winNote:'Windows 10/11, 64-bit. On first run SmartScreen may warn about a new publisher — “More info” → “Run anyway”.',
+    winNote:'Windows 10/11, 64-bit. On first run SmartScreen may warn about a new publisher — “More info” → “Run anyway”.',
     licH:'How to get a license', licP:'A license is bound to a specific computer. The Hardware ID is filled in automatically — the accountant doesn’t need to know it.',
     l1h:'Press “Get a license”', l1p:'In the launcher — enter your organization and e-mail, save the request file (.esreq).',
     l2h:'Send the file to us', l2p:`Email the .esreq to ${LICENSE_EMAIL}. It holds the data of the computer (Hardware ID and name), the organization, e-mail and your note. It has no data from your database.`,
     l3h:'We issue a pin and a file', l3p:'We record the request, bind the pin to your PC and send back a license file (.eslic).',
     l4h:'Install the license', l4p:'In the program — “Install license”, pick the .eslic. Done, the limit is lifted.',
-    demoNote:'Without a license the program runs in demo mode: up to 25 documents of each kind, with no time limit.',
+    demoNote:'Without a license the program runs in demo mode: one window and up to 25 documents of each kind, with no time limit.',
     protNote:'One pin — one computer. The license file is signed and works only on the PC it was issued for; it cannot be copied to another.',
     bandH:'Ready to try?', bandP:'Download, create an ERP database and start keeping your books today.',
     contact:'Contact us', footNote:'ERP SBS is a product of Smart Business Solutions. All rights reserved.',
@@ -376,7 +376,7 @@ function apply(){
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
   document.getElementById('dl').href = DOWNLOAD;
   document.getElementById('dl2').href = DOWNLOAD;
-  document.getElementById('allrel').href = RELEASES;
+
   document.getElementById('mailto').href = 'mailto:' + LICENSE_EMAIL + '?subject=ERP%20SBS%20license';
   document.getElementById('yr').textContent = new Date().getFullYear();
   showVersion();
